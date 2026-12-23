@@ -1,0 +1,14 @@
+# Build outputs
+*.apk
+*.APK
+*.idsig
+*.keystore
+*.jks
+build/
+.cache/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

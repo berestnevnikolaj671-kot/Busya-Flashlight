@@ -15,6 +15,7 @@ import android.widget.Toast;
  */
 public class FlashlightWidgetProvider extends AppWidgetProvider {
     public static final String ACTION_TOGGLE_TORCH = "org.busya.flashlight.ACTION_TOGGLE_TORCH";
+    public static final String ACTION_WIDGET_PINNED = "org.busya.flashlight.ACTION_WIDGET_PINNED";
 
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
@@ -27,12 +28,16 @@ public class FlashlightWidgetProvider extends AppWidgetProvider {
     @Override
     public void onReceive(Context context, Intent intent) {
         super.onReceive(context, intent);
-        if (intent != null && ACTION_TOGGLE_TORCH.equals(intent.getAction())) {
+        if (intent == null) return;
+        String action = intent.getAction();
+        if (ACTION_TOGGLE_TORCH.equals(action)) {
             boolean ok = TorchController.toggle(context);
             if (!ok) {
                 Toast.makeText(context, "No flashlight / camera unavailable", Toast.LENGTH_SHORT).show();
             }
             updateAll(context, TorchController.isOn(context));
+        } else if (ACTION_WIDGET_PINNED.equals(action)) {
+            Toast.makeText(context, "Виджет добавлен! / Widget added!", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -47,7 +52,7 @@ public class FlashlightWidgetProvider extends AppWidgetProvider {
         }
     }
 
-    private static RemoteViews buildViews(Context context, boolean on) {
+    public static RemoteViews buildViews(Context context, boolean on) {
         RemoteViews rv = new RemoteViews(context.getPackageName(), R.layout.widget_flashlight);
         rv.setInt(R.id.widget_icon, "setBackgroundResource", on ? R.drawable.widget_bg_on : R.drawable.widget_bg_off);
         rv.setInt(R.id.widget_icon, "setColorFilter", on ? Color.parseColor("#1A1A1A") : Color.parseColor("#F2F2F7"));

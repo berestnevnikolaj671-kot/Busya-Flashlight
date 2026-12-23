@@ -2,21 +2,26 @@ package org.busya.flashlight;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.ShortcutInfo;
+import android.content.pm.ShortcutManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.Icon;
 import android.hardware.camera2.CameraManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -354,15 +359,98 @@ public class MainActivity extends Activity {
     };
 
     private void requestPinWidget() {
+        boolean requested = false;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            AppWidgetManager mgr = getSystemService(AppWidgetManager.class);
-            if (mgr != null && mgr.isRequestPinAppWidgetSupported()) {
-                ComponentName provider = new ComponentName(this, FlashlightWidgetProvider.class);
-                mgr.requestPinAppWidget(provider, null, null);
-                return;
+            try {
+                AppWidgetManager mgr = getSystemService(AppWidgetManager.class);
+                if (mgr != null && mgr.isRequestPinAppWidgetSupported()) {
+                    ComponentName provider = new ComponentName(this, FlashlightWidgetProvider.class);
+                    Bundle extras = new Bundle();
+                    extras.putParcelable(
+                            AppWidgetManager.EXTRA_APPWIDGET_PREVIEW,
+                            FlashlightWidgetProvider.buildViews(this, isTorchOn)
+                    );
+                    Intent cbIntent = new Intent(this, FlashlightWidgetProvider.class);
+                    cbIntent.setAction(FlashlightWidgetProvider.ACTION_WIDGET_PINNED);
+                    PendingIntent successPi = PendingIntent.getBroadcast(
+                            this,
+                            201,
+                            cbIntent,
+                            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                    );
+                    requested = mgr.requestPinAppWidget(provider, extras, successPi);
+                }
+            } catch (Exception ignored) {
+                requested = false;
             }
         }
-        Toast.makeText(this, currentLang.addWidget + " (Launcher widgets)", Toast.LENGTH_SHORT).show();
+
+        if (requested) {
+            Toast.makeText(
+                    this,
+                    "Если окно не появилось — удерживайте рабочий стол → Виджеты → Busya™ Flashlight",
+                    Toast.LENGTH_LONG
+            ).show();
+            return;
+        }
+
+        // Fallback: offer pinned instant-toggle shortcut or app settings
+        new AlertDialog.Builder(this)
+                .setTitle(currentLang.addWidget)
+                .setMessage(
+                        "Лаунчер не дал закрепить виджет автоматически.\n\n"
+                                + "Вы можете:\n"
+                                + "1) Добавить ярлык переключения в 1 касание\n"
+                                + "2) Или добавить виджет вручную: удерживайте пустое место на рабочем столе → Виджеты → Busya™ Flashlight"
+                )
+                .setPositiveButton("Ярлык", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        pinToggleShortcut();
+                    }
+                })
+                .setNeutralButton("Настройки", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        try {
+                            Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                            i.setData(Uri.parse("package:" + getPackageName()));
+                            startActivity(i);
+                        } catch (Exception ignored) {
+                        }
+                    }
+                })
+                .setNegativeButton("OK", null)
+                .show();
+    }
+
+    private void pinToggleShortcut() {
+        Intent toggleIntent = new Intent(this, TorchToggleActivity.class);
+        toggleIntent.setAction("org.busya.flashlight.ACTION_SHORTCUT_TOGGLE");
+        toggleIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            try {
+                ShortcutManager sm = getSystemService(ShortcutManager.class);
+                if (sm != null && sm.isRequestPinShortcutSupported()) {
+                    ShortcutInfo info = new ShortcutInfo.Builder(this, "busya_torch_toggle")
+                            .setShortLabel("Фонарик")
+                            .setLongLabel("Busya™ Flashlight")
+                            .setIcon(Icon.createWithResource(this, R.mipmap.ic_launcher))
+                            .setIntent(toggleIntent)
+                            .build();
+                    boolean ok = sm.requestPinShortcut(info, null);
+                    Toast.makeText(
+                            this,
+                            ok ? "Ярлык запрошен!" : "Разрешите создание ярлыков в настройках приложения",
+                            Toast.LENGTH_LONG
+                    ).show();
+                    return;
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        Toast.makeText(this, "Добавьте виджет вручную с рабочего стола", Toast.LENGTH_LONG).show();
     }
 
     private void applyTheme() {

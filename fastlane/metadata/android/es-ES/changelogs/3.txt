@@ -1,0 +1,1 @@
+Versión nativa en Android Camera2 (v2.0.1): widget 1×1 mejorado con alternativa de acceso directo, temas claro/oscuro, 31 idiomas, iconos PNG unificados y metadatos F-Droid.

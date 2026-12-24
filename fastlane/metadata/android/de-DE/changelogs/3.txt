@@ -1,0 +1,1 @@
+Native Android-Camera2-Version (v2.0.1): verbessertes Anheften des 1×1-Widgets mit Verknüpfungs-Fallback, helles/dunkles Design, 31 Sprachen, einheitliche PNG-Symbole und F-Droid-Metadaten.

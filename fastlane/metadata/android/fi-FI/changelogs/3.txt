@@ -1,0 +1,1 @@
+Natiivi Android Camera2 -versio (v2.0.1): parannettu 1×1-widgetin kiinnitys ja pikakuvakevaihtoehto, vaalea/tumma teema, 31 kieltä, yhtenäiset PNG-kuvakkeet ja F-Droid-metatiedot.

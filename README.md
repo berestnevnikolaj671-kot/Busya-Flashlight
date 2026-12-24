@@ -1,58 +1,78 @@
 # Busya™ Flashlight
 
-Лёгкий, мгновенный и полностью приватный фонарик для Android без рекламы, трекеров и лишних экранов.
+Lightweight, fast, and privacy-first offline flashlight for Android. No ads, no trackers, no analytics, and no internet permission.
 
-Переписан на нативный **Android Camera2 + Java** — запускается мгновенно и занимает меньше **100 КБ** (вместо 13+ МБ у WebView-версии).
+Built with pure **Android Camera2 + Java** (zero external dependencies) — instant startup and tiny APK footprint.
 
-## Возможности
+## Features
 
-- **Мгновенное включение**: прямое управление светодиодной вспышкой через Android `Camera2` (`setTorchMode`).
-- **Компактный виджет `1×1` на рабочий стол**: включайте и выключайте фонарик в одно касание — виджет можно добавить **прямо из приложения** кнопкой *«Добавить виджет»*.
-- **Синхронизация состояния**: виджет и приложение автоматически синхронизируются, даже если переключить фонарик из шторки Android.
-- **31 язык интерфейса**: включая поддержку RTL для арабского и иврита.
-- **Светлая и тёмная темы** с сохранением выбора на устройстве.
-- **100% приватность**: без интернета, рекламы и сбора данных.
+- **Instant LED torch control** using the native Android `Camera2` API (`setTorchMode`).
+- **Compact `1×1` home-screen widget** with one-tap toggle and in-app pinning (*Add widget* button + pinned shortcut fallback for OEM launchers).
+- **Automatic state sync** between the app and widget via `TorchCallback`.
+- **Light and dark themes** persisted locally on your device.
+- **31 interface languages** with RTL support for Arabic and Hebrew.
+- **Complete privacy**: no `INTERNET` permission, no ads, no data collection.
 
-## Установка
+## Assets & License
 
-Скачайте `BusyaFlashlight.apk` со страницы **Releases** и установите на Android 7.0+ (API 24+).
+- The app icon (`icon.jpg` and derived PNGs under `android/app/src/main/res/mipmap-*` and `fastlane/`) is original artwork by **BusyaProject**, dedicated to the public domain under **The Unlicense**.
 
-## Структура проекта
+## Links
 
-```text
-Busya-Flashlight/
-├── LICENSE                         # Unlicense
-├── README.md                       # Описание проекта
-├── .gitignore
-├── .github/workflows/ci.yml        # CI-проверка
-├── android/
-│   ├── AndroidManifest.xml         # Пакет org.busya.flashlight и виджет
-│   ├── res/
-│   │   ├── drawable/               # Векторные иконки и фон виджета
-│   │   ├── layout/                 # Макет компактного виджета 1x1
-│   │   ├── mipmap-nodpi/           # Иконка приложения
-│   │   ├── values/                 # Строковые ресурсы
-│   │   └── xml/                    # Параметры AppWidgetProvider
-│   └── java/org/busya/flashlight/
-│       ├── MainActivity.java              # Главный экран, темы, 31 язык, добавление виджета
-│       ├── TorchController.java           # Контроллер вспышки Camera2
-│       ├── FlashlightWidgetProvider.java  # Виджет переключения фонарика
-│       ├── Translations.java              # Словарь переводов (31 язык + RTL)
-│       └── BeamView.java                  # Лёгкая отрисовка луча света
-└── scripts/
-    └── build-apk.sh                # Сборка подписанного APK
+- **Source code:** https://github.com/berestnevnikolaj671-kot/Busya-Flashlight
+- **Issue tracker:** https://github.com/berestnevnikolaj671-kot/Busya-Flashlight/issues
+- **Releases / Changelog:** https://github.com/berestnevnikolaj671-kot/Busya-Flashlight/releases
+- **Author:** BusyaProject (`support@busya.org`)
+
+## Build from Source (Gradle)
+
+```bash
+cd android
+./gradlew clean :app:assembleRelease
 ```
 
-## Сборка из исходников
+When signing environment variables (`KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) are not set, Gradle builds an unsigned release APK suitable for F-Droid.
+
+An alternative on-device build script without Gradle is also included:
 
 ```bash
 bash scripts/build-apk.sh
 ```
 
-Готовый подписанный файл появится по пути `BusyaFlashlight.apk`.
+## License
+
+Released into the public domain under [The Unlicense](LICENSE).
+
+---
+
+# Busya™ Flashlight (Русский)
+
+Лёгкий, мгновенный и полностью приватный фонарик для Android без рекламы, трекеров и интернета.
+
+Написан на чистом **Android Camera2 + Java** без внешних библиотек — занимает минимальный объём и запускается мгновенно.
+
+## Возможности
+
+- **Мгновенное включение**: прямое управление светодиодной вспышкой через Android `Camera2` (`setTorchMode`).
+- **Компактный виджет `1×1` на рабочий стол**: включение/выключение в одно касание с кнопкой *«Добавить виджет»* прямо в приложении (и fallback на ярлык для OEM-лаунчеров).
+- **Синхронизация состояния**: приложение и виджет автоматически синхронизируются через `TorchCallback`.
+- **31 язык интерфейса** (включая RTL для арабского и иврита).
+- **Светлая и тёмная темы** с сохранением настроек на устройстве.
+- **100% приватность**: нет разрешения `INTERNET`, нет рекламы, нет аналитики.
+
+## Ресурсы и авторство
+
+- Иконка приложения (`icon.jpg` и сгенерированные из неё PNG-иконки в `android/app/src/main/res/mipmap-*` и `fastlane/`) — авторская графика проекта **BusyaProject**, распространяется под лицензией **The Unlicense**.
+
+## Ссылки
+
+- **Исходный код:** https://github.com/berestnevnikolaj671-kot/Busya-Flashlight
+- **Трекер ошибок:** https://github.com/berestnevnikolaj671-kot/Busya-Flashlight/issues
+- **Релизы / история изменений:** https://github.com/berestnevnikolaj671-kot/Busya-Flashlight/releases
+- **Автор:** BusyaProject (`support@busya.org`)
 
 ## Лицензия
 
-Проект распространяется под лицензией [Unlicense](LICENSE).
+Проект распространяется под лицензией [The Unlicense](LICENSE).
 
 *By BusyaTM — protect your privacy.*

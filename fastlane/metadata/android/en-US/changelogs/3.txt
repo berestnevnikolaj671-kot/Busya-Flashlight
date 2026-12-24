@@ -1,0 +1,1 @@
+Native Android Camera2 rewrite (v2.0.1): compact 1x1 widget with improved pinning and shortcut fallback, light/dark themes, 31 languages, unified PNG icons, and F-Droid metadata.

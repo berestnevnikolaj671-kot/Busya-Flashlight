@@ -1,14 +1,25 @@
 # Build outputs
+build/
+.gradle/
 *.apk
+*.aab
 *.APK
 *.idsig
-*.keystore
-*.jks
-build/
+*.dex
+*.so
+*.aar
 .cache/
+
+# Signing & local configs
+*.jks
+*.keystore
+keystore.properties
+local.properties
+google-services.json
 
 # IDE / OS
 .idea/
+*.iml
 .vscode/
 .DS_Store
 Thumbs.db

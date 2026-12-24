@@ -28,10 +28,10 @@ echo "[1/5] Compiling & linking Android resources with aapt2..."
 rm -rf "$BUILD_DIR/res_compiled"/* "$BUILD_DIR/gen"/* "$BUILD_DIR/classes"/* "$BUILD_DIR/dex"/* \
        "$BUILD_DIR/unaligned.apk" "$BUILD_DIR/aligned.apk"
 
-aapt2 compile --dir "$PROJECT_DIR/android/res" -o "$BUILD_DIR/res_compiled"
+aapt2 compile --dir "$PROJECT_DIR/android/app/src/main/res" -o "$BUILD_DIR/res_compiled"
 aapt2 link \
     -I "$ANDROID_JAR" \
-    --manifest "$PROJECT_DIR/android/AndroidManifest.xml" \
+    --manifest "$PROJECT_DIR/android/app/src/main/AndroidManifest.xml" \
     --java "$BUILD_DIR/gen" \
     -o "$BUILD_DIR/unaligned.apk" \
     "$BUILD_DIR/res_compiled"/*.flat
@@ -42,7 +42,7 @@ javac \
     -cp "$ANDROID_JAR" \
     -d "$BUILD_DIR/classes" \
     "$BUILD_DIR/gen/org/busya/flashlight/R.java" \
-    "$PROJECT_DIR/android/java/org/busya/flashlight/"*.java
+    "$PROJECT_DIR/android/app/src/main/java/org/busya/flashlight/"*.java
 
 echo "[3/5] Converting bytecode to DEX with d8..."
 CLASS_FILES="$(find "$BUILD_DIR/classes" -name '*.class' -type f)"
